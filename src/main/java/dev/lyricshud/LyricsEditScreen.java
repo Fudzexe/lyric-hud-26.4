@@ -8,7 +8,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
+import net.minecraft.client.Minecraft;
 
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
@@ -163,8 +163,7 @@ public class LyricsEditScreen extends Screen {
 		int mouseX = g.mouseX();
 		int mouseY = g.mouseY();
 		// drag handling (polls the mouse button, so no mouse-event signatures needed)
-		long window = GLFW.glfwGetCurrentContext();
-		boolean down = GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
+		boolean down = Minecraft.getInstance().mouseHandler.isLeftPressed();
 		if (down && !wasDown && box != null && box.contains(mouseX, mouseY) && !overWidget(mouseX, mouseY)) {
 			dragging = true;
 			grabX = mouseX - box.x();
